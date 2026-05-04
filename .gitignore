@@ -1,0 +1,10 @@
+# 依赖包文件夹，不上传
+node_modules/
+
+
+# 日志文件
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

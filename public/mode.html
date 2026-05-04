@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>俄罗斯方块 - 选择模式</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft Yahei", sans-serif; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            color: white; 
+        }
+        h1 { font-size: 48px; margin-bottom: 60px; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+        .mode-container { display: flex; gap: 60px; }
+        .mode-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px 60px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            width: 280px;
+        }
+        .mode-card:hover {
+            transform: translateY(-10px);
+            border-color: #4CAF50;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
+        }
+        .mode-card:nth-child(2):hover {
+            border-color: #2196F3;
+            box-shadow: 0 15px 40px rgba(33, 150, 243, 0.3);
+        }
+        .icon { font-size: 64px; margin-bottom: 20px; }
+        .mode-title { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+        .mode-desc { color: #aaa; font-size: 16px; }
+        .logout {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #aaa;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .logout:hover { color: white; }
+    </style>
+</head>
+<body>
+    <div class="logout" onclick="logout()">退出登录</div>
+    <h1>🎮 俄罗斯方块</h1>
+    
+    <div class="mode-container">
+        <div class="mode-card" onclick="window.location.href='/single.html'">
+            <div class="icon">🤖</div>
+            <div class="mode-title">单机模式</div>
+            <div class="mode-desc">挑战自我，包含三种难度</div>
+        </div>
+        
+        <div class="mode-card" onclick="window.location.href='/game.html'">
+            <div class="icon">⚔️</div>
+            <div class="mode-title">联机匹配</div>
+            <div class="mode-desc">真人对战，一决高下</div>
+        </div>
+    </div>
+
+    <script>
+        const username = localStorage.getItem('username');
+        if(!username) window.location.href = '/index.html';
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            window.location.href = '/index.html';
+        }
+    </script>
+</body>
+</html>

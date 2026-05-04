@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>俄罗斯方块 - 登录</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft Yahei", sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            color: white; 
+        }
+        .container { 
+            background: rgba(255,255,255,0.1); 
+            backdrop-filter: blur(10px);
+            padding: 40px 30px; 
+            border-radius: 12px; 
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h2 { margin-bottom: 30px; font-size: 28px; }
+        input { 
+            display: block; 
+            margin: 15px auto; 
+            padding: 12px 15px; 
+            width: 100%; 
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+        }
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+        button { 
+            flex: 1;
+            padding: 12px 0; 
+            background: #4CAF50; 
+            border: none; 
+            border-radius: 8px;
+            color: white; 
+            cursor: pointer; 
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        button:nth-child(2) { background: #2196F3; }
+        button:hover { opacity: 0.9; }
+        #msg { margin-top: 20px; color: #ff4757; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>俄罗斯方块 Online</h2>
+        <input type="text" id="username" placeholder="请输入用户名">
+        <input type="password" id="password" placeholder="请输入密码">
+        <div class="btn-group">
+            <button onclick="login()">登录</button>
+            <button onclick="register()">注册</button>
+        </div>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        // 登录函数
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if(!username || !password) {
+                document.getElementById('msg').innerText = "用户名和密码不能为空";
+                return;
+            }
+
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if(data.success) {
+                // 登录成功，保存用户信息，跳转到模式选择页
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('username', data.username);
+                window.location.href = '/mode.html'; // 这里改了！
+            } else {
+                document.getElementById('msg').innerText = data.message;
+            }
+        }
+
+        // 注册函数
+        async function register() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if(!username || !password) {
+                document.getElementById('msg').innerText = "用户名和密码不能为空";
+                return;
+            }
+
+            const res = await fetch('/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if(data.success) {
+                alert('✅ 注册成功！请点击登录按钮进入游戏');
+                document.getElementById('msg').innerText = "";
+            } else {
+                document.getElementById('msg').innerText = data.message;
+            }
+        }
+    </script>
+</body>
+</html>

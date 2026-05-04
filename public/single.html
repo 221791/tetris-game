@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>俄罗斯方块 - 单机模式</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); 
+            color: white; 
+            font-family: "Microsoft Yahei", monospace; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        #ui { text-align: center; }
+        h1 { margin-bottom: 20px; font-size: 36px; }
+        #status { 
+            font-size: 18px; 
+            margin-bottom: 20px; 
+            min-height: 25px;
+            color: #feca57;
+        }
+        .difficulty-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .diff-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .diff-btn.normal { background: #4CAF50; }
+        .diff-btn.hard { background: #ff9800; }
+        .diff-btn.extreme { background: #f44336; }
+        .diff-btn:hover { transform: scale(1.05); }
+        .diff-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        
+        .control-group { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; }
+        button { 
+            padding: 12px 30px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background: #666;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        button:hover:not(:disabled) { opacity: 0.9; }
+        button:disabled { background: #444; cursor: not-allowed; }
+        
+        canvas { 
+            border: 3px solid rgba(255,255,255,0.3); 
+            border-radius: 8px;
+            background: #000;
+            margin-top: 20px;
+        }
+        .score { margin-top: 15px; font-size: 24px; font-weight: bold; }
+        .tips { margin-top: 20px; color: #aaa; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h1>俄罗斯方块 - 单机模式</h1>
+        <div id="status">请选择难度开始游戏</div>
+        
+        <div class="difficulty-container">
+            <button class="diff-btn normal" id="btnNormal" onclick="startGame('normal')">普通</button>
+            <button class="diff-btn hard" id="btnHard" onclick="startGame('hard')">困难</button>
+            <button class="diff-btn extreme" id="btnExtreme" onclick="startGame('extreme')">极难</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="restartBtn" style="display:none;" onclick="restartGame()">重新开始</button>
+            <button onclick="window.location.href='/mode.html'">返回主页</button>
+        </div>
+        
+        <canvas id="gameCanvas" width="240" height="480"></canvas>
+        <div class="score">分数: <span id="scoreDisplay">0</span></div>
+
+        <div class="tips">
+            操作说明：↑ 旋转方块 | ← → 左右移动 | ↓ 加速下落
+        </div>
+    </div>
+
+    <script src="single.js"></script>
+</body>
+</html>
